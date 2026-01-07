@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: telegram-stream-bridge
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: TELEGRAM_API_ID
+        value: "21452725"
+      - key: TELEGRAM_API_HASH
+        value: "f27a8cd06cff33123e70e1c4e1db0243"
+      - key: BRIDGE_SECRET
+        value: "hydra_bridge_secret_2024"
+      - key: TOKEN_EXPIRY
+        value: "3600"
+      - key: SKIP_TOKEN_CHECK
+        value: "true"
+      - key: PYTHON_VERSION
+        value: "3.11.0"
