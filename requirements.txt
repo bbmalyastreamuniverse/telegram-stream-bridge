@@ -1,0 +1,4 @@
+flask>=2.3.0
+pyrogram>=2.0.0
+tgcrypto>=1.2.5
+gunicorn>=21.0.0
